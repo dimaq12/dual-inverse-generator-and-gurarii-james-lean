@@ -1,0 +1,109 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "time reflection",
+      "value": 2.16115976496674e-10,
+      "relation": "<=",
+      "bound": 1e-08,
+      "passed": true,
+      "note": "exp(t conj(mu)) = exp(2 pi - 2 t) exp((2 pi - t) mu) for the integers 1, 2, 5, 26, 677, 458330"
+    },
+    {
+      "check": "time reflection fails for a frequency that is not an integer",
+      "value": 0.7357588823428846,
+      "relation": ">=",
+      "bound": 0.1,
+      "passed": true,
+      "note": "y = 5/2, t = 1"
+    },
+    {
+      "check": "variation of exp(t / mu_k)",
+      "value": 3.092751317324417,
+      "relation": "<=",
+      "bound": 10.0,
+      "passed": true,
+      "note": "first nine frequencies, 20002 values of t"
+    },
+    {
+      "check": "Parseval",
+      "value": 0.0,
+      "relation": "<=",
+      "bound": 1e-09,
+      "passed": true,
+      "note": "frequencies 1, 2, 5, 26, -7, random vectors in C^6"
+    },
+    {
+      "check": "two-sided l^2 estimates",
+      "value": 1.2677726512039094,
+      "relation": ">=",
+      "bound": 1.0,
+      "passed": true,
+      "note": "smallest ratio of M to the best constants, 20 random bases of C^4"
+    },
+    {
+      "check": "basis constant of the conditional basis, m = 8",
+      "value": 1.5952282540531617,
+      "relation": "<=",
+      "bound": 4.283415268484634,
+      "passed": true,
+      "note": "coordinates cut at m; the bound is 2 + sqrt(sum d w^2) + sqrt(sum w^2)"
+    },
+    {
+      "check": "basis constant of the conditional basis, m = 32",
+      "value": 1.6230681843486932,
+      "relation": "<=",
+      "bound": 4.283415268484634,
+      "passed": true,
+      "note": "coordinates cut at m; the bound is 2 + sqrt(sum d w^2) + sqrt(sum w^2)"
+    },
+    {
+      "check": "basis constant of the conditional basis, m = 128",
+      "value": 1.627996958058049,
+      "relation": "<=",
+      "bound": 4.283415268484634,
+      "passed": true,
+      "note": "coordinates cut at m; the bound is 2 + sqrt(sum d w^2) + sqrt(sum w^2)"
+    },
+    {
+      "check": "basis constant of the conditional basis, m = 256",
+      "value": 1.628671537439705,
+      "relation": "<=",
+      "bound": 4.283415268484634,
+      "passed": true,
+      "note": "coordinates cut at m; the bound is 2 + sqrt(sum d w^2) + sqrt(sum w^2)"
+    },
+    {
+      "check": "projections onto the vectors of even index grow",
+      "value": 0.6915839312795249,
+      "relation": ">=",
+      "bound": 0.5,
+      "passed": true,
+      "note": "difference of the lower bounds for m = 256 and m = 8"
+    },
+    {
+      "check": "partial multipliers, exponent gamma",
+      "value": 0.3033604176796241,
+      "relation": "<=",
+      "bound": 1.0,
+      "passed": true,
+      "note": "norm divided by the bound"
+    },
+    {
+      "check": "partial multipliers, exponent log2(rho)",
+      "value": 0.9943447683054545,
+      "relation": "<=",
+      "bound": 1.0,
+      "passed": true,
+      "note": "norm divided by the bound"
+    },
+    {
+      "check": "angle between consecutive blocks",
+      "value": 2.1788126858268697e-15,
+      "relation": "<=",
+      "bound": 1e-09,
+      "passed": true,
+      "note": "cosine minus sqrt(1 - 1/K^2)"
+    }
+  ]
+}

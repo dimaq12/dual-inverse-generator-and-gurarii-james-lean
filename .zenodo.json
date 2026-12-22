@@ -1,0 +1,59 @@
+{
+  "title": "Inverse generators on conditional bases of Hilbert spaces: a proof by Parseval's identity, with a formalisation",
+  "description": "<p>Paper and Lean 4 formalisation. Zwart (arXiv:2611.25759) considered the bounded diagonal operators A and A_cc with the eigenvalues 1/(-1 &plusmn; iy<sub>k</sub>), y<sub>1</sub> = 1, y<sub>k+1</sub> = y<sub>k</sub><sup>2</sup> + 1, on a conditional basis of a Hilbert space, and remarked that he expects neither inverse to generate a C0-semigroup. This was proved, for complex Banach spaces, in an earlier work of the author (10.5281/zenodo.25236980). The present work contains a short second proof for Hilbert spaces by periodicity and Parseval's identity (noting that integer frequencies already give a periodic group, so Zwart's 2010 theorem also applies), an elementary conditional basis of l<sup>2</sup>, and an adaptation of the dyadic argument of Garrig&oacute;s and Wojtaszczyk (2014, Section 2) from quasi-greedy bases to Schauder bases of Hilbert spaces to obtain explicit exponents in the sublinear partial multiplier bound of Gurarii-Gurarii and James.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Serikov, Dmitry"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "inverse generator problem",
+    "C0-semigroup",
+    "conditional basis",
+    "Parseval identity",
+    "Hilbert space",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25236980",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25546726",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2611.25759",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2608.06272",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1016/j.jde.2010.07.020",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.2140/pjm.1972.41.409",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1512/iumj.2014.63.5269",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ]
+}

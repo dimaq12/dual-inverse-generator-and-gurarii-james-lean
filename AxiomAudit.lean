@@ -1,0 +1,156 @@
+import DualInverseAndGurariiJames
+
+-- Semigroups (8 declarations)
+#print axioms DualInverseAndGurariiJames.IsC0Semigroup
+#print axioms DualInverseAndGurariiJames.generatorGraph
+#print axioms DualInverseAndGurariiJames.inverseGraph
+#print axioms DualInverseAndGurariiJames.semigroup_eigenvector
+#print axioms DualInverseAndGurariiJames.semigroup_locally_bounded
+#print axioms DualInverseAndGurariiJames.exp_apply_eigenvector
+#print axioms DualInverseAndGurariiJames.isC0Semigroup_exp
+#print axioms DualInverseAndGurariiJames.generatorGraph_exp
+
+-- PeriodicOrbits (9 declarations)
+#print axioms DualInverseAndGurariiJames.integral_exp_int
+#print axioms DualInverseAndGurariiJames.inner_self_cast
+#print axioms DualInverseAndGurariiJames.normSq_trigPoly
+#print axioms DualInverseAndGurariiJames.intervalIntegrable_exp_mul
+#print axioms DualInverseAndGurariiJames.integral_row
+#print axioms DualInverseAndGurariiJames.parseval
+#print axioms DualInverseAndGurariiJames.sum_sq_le_of_orbit
+#print axioms DualInverseAndGurariiJames.le_sum_sq_of_orbit
+#print axioms DualInverseAndGurariiJames.riesz_estimates
+
+-- Bases (15 declarations)
+#print axioms DualInverseAndGurariiJames.IsUnconditional
+#print axioms DualInverseAndGurariiJames.IsUnconditional.exists_norm_sum_le
+#print axioms DualInverseAndGurariiJames.single_apply_nat
+#print axioms DualInverseAndGurariiJames.coord_basis
+#print axioms DualInverseAndGurariiJames.ext_basis
+#print axioms DualInverseAndGurariiJames.coord_diagonal
+#print axioms DualInverseAndGurariiJames.injective_diagonal
+#print axioms DualInverseAndGurariiJames.denseRange_diagonal
+#print axioms DualInverseAndGurariiJames.inverseGraph_eq_closure
+#print axioms DualInverseAndGurariiJames.multiplier
+#print axioms DualInverseAndGurariiJames.summable_multiplier
+#print axioms DualInverseAndGurariiJames.multiplier_basis
+#print axioms DualInverseAndGurariiJames.norm_multiplier_le
+#print axioms DualInverseAndGurariiJames.isUnconditional_of_estimates
+#print axioms DualInverseAndGurariiJames.isUnconditional_of_semigroup
+
+-- InverseOperators (33 declarations)
+#print axioms DualInverseAndGurariiJames.y
+#print axioms DualInverseAndGurariiJames.one_le_y
+#print axioms DualInverseAndGurariiJames.two_mul_y_le
+#print axioms DualInverseAndGurariiJames.two_mul_y_le_real
+#print axioms DualInverseAndGurariiJames.y_strictMono
+#print axioms DualInverseAndGurariiJames.mu
+#print axioms DualInverseAndGurariiJames.mu_one
+#print axioms DualInverseAndGurariiJames.mu_neg_one
+#print axioms DualInverseAndGurariiJames.normSq_mu
+#print axioms DualInverseAndGurariiJames.mu_ne_zero
+#print axioms DualInverseAndGurariiJames.norm_mu_sq
+#print axioms DualInverseAndGurariiJames.y_le_norm_mu
+#print axioms DualInverseAndGurariiJames.re_mu_inv
+#print axioms DualInverseAndGurariiJames.exp_time_reflection
+#print axioms DualInverseAndGurariiJames.norm_exp_sub_exp_le
+#print axioms DualInverseAndGurariiJames.step
+#print axioms DualInverseAndGurariiJames.re_mul_mu_inv_nonpos
+#print axioms DualInverseAndGurariiJames.norm_exp_mu_inv_le_one
+#print axioms DualInverseAndGurariiJames.norm_exp_mu_inv_le
+#print axioms DualInverseAndGurariiJames.step_le_two
+#print axioms DualInverseAndGurariiJames.step_le_head
+#print axioms DualInverseAndGurariiJames.step_le_tail
+#print axioms DualInverseAndGurariiJames.sum_step_head
+#print axioms DualInverseAndGurariiJames.sum_step_tail
+#print axioms DualInverseAndGurariiJames.variation_le
+#print axioms DualInverseAndGurariiJames.tendsto_mu_inv
+#print axioms DualInverseAndGurariiJames.norm_mu_inv_sub_le
+#print axioms DualInverseAndGurariiJames.diagOp
+#print axioms DualInverseAndGurariiJames.diagOp_basis
+#print axioms DualInverseAndGurariiJames.norm_exp_diagOp_le
+#print axioms DualInverseAndGurariiJames.inverse_not_generator
+#print axioms DualInverseAndGurariiJames.candidate_not_locally_bounded
+#print axioms DualInverseAndGurariiJames.both_inverses_fail
+
+-- ConditionalExample (53 declarations)
+#print axioms DualInverseAndGurariiJames.wt
+#print axioms DualInverseAndGurariiJames.wt_nonneg
+#print axioms DualInverseAndGurariiJames.wt_two_pow
+#print axioms DualInverseAndGurariiJames.wt_antitone
+#print axioms DualInverseAndGurariiJames.not_summable_wt
+#print axioms DualInverseAndGurariiJames.mul_wt_sq
+#print axioms DualInverseAndGurariiJames.summable_mul_wt_sq
+#print axioms DualInverseAndGurariiJames.summable_wt_sq
+#print axioms DualInverseAndGurariiJames.tailSq
+#print axioms DualInverseAndGurariiJames.summable_tailSq
+#print axioms DualInverseAndGurariiJames.sum_tailSq_le
+#print axioms DualInverseAndGurariiJames.PairSpace
+#print axioms DualInverseAndGurariiJames.normSq_pairSpace
+#print axioms DualInverseAndGurariiJames.sum_normSq_le
+#print axioms DualInverseAndGurariiJames.tailFun
+#print axioms DualInverseAndGurariiJames.inr_add_injective
+#print axioms DualInverseAndGurariiJames.tailFun_eq_zero
+#print axioms DualInverseAndGurariiJames.tailFun_add
+#print axioms DualInverseAndGurariiJames.memlp_tailFun
+#print axioms DualInverseAndGurariiJames.tailVec
+#print axioms DualInverseAndGurariiJames.tailVec_inl
+#print axioms DualInverseAndGurariiJames.tailVec_inr
+#print axioms DualInverseAndGurariiJames.normSq_tailVec
+#print axioms DualInverseAndGurariiJames.eVec
+#print axioms DualInverseAndGurariiJames.fVec
+#print axioms DualInverseAndGurariiJames.eVec_inl
+#print axioms DualInverseAndGurariiJames.eVec_inr
+#print axioms DualInverseAndGurariiJames.fVec_inl
+#print axioms DualInverseAndGurariiJames.fVec_inr
+#print axioms DualInverseAndGurariiJames.tailVec_succ
+#print axioms DualInverseAndGurariiJames.vec
+#print axioms DualInverseAndGurariiJames.vec_even
+#print axioms DualInverseAndGurariiJames.vec_odd
+#print axioms DualInverseAndGurariiJames.ev
+#print axioms DualInverseAndGurariiJames.ev_apply
+#print axioms DualInverseAndGurariiJames.coordFun
+#print axioms DualInverseAndGurariiJames.coordFun_even
+#print axioms DualInverseAndGurariiJames.coordFun_odd
+#print axioms DualInverseAndGurariiJames.coordFun_vec
+#print axioms DualInverseAndGurariiJames.partialSum
+#print axioms DualInverseAndGurariiJames.partialSum_even
+#print axioms DualInverseAndGurariiJames.hsConst
+#print axioms DualInverseAndGurariiJames.norm_perturbation_le
+#print axioms DualInverseAndGurariiJames.norm_truncation_le
+#print axioms DualInverseAndGurariiJames.norm_partialSum_le
+#print axioms DualInverseAndGurariiJames.partialSum_vec
+#print axioms DualInverseAndGurariiJames.partialSum_add
+#print axioms DualInverseAndGurariiJames.partialSum_smul
+#print axioms DualInverseAndGurariiJames.dense_span_vec
+#print axioms DualInverseAndGurariiJames.tendsto_partialSum
+#print axioms DualInverseAndGurariiJames.pairBasis
+#print axioms DualInverseAndGurariiJames.pairBasis_conditional
+#print axioms DualInverseAndGurariiJames.exists_both_inverses_fail
+
+-- PartialMultipliers (20 declarations)
+#print axioms DualInverseAndGurariiJames.cosAngle
+#print axioms DualInverseAndGurariiJames.cosAngle_nonneg
+#print axioms DualInverseAndGurariiJames.cosAngle_sq
+#print axioms DualInverseAndGurariiJames.cosAngle_lt_one
+#print axioms DualInverseAndGurariiJames.norm_inner_le
+#print axioms DualInverseAndGurariiJames.normSq_add_bounds
+#print axioms DualInverseAndGurariiJames.one_le_of_proj_bound
+#print axioms DualInverseAndGurariiJames.norm_block_le
+#print axioms DualInverseAndGurariiJames.dyadic_block_bounds
+#print axioms DualInverseAndGurariiJames.initial_block_bounds
+#print axioms DualInverseAndGurariiJames.norm_term_le
+#print axioms DualInverseAndGurariiJames.exists_dyadic
+#print axioms DualInverseAndGurariiJames.pow_dyadic_le
+#print axioms DualInverseAndGurariiJames.growthExp
+#print axioms DualInverseAndGurariiJames.growthExp_mem
+#print axioms DualInverseAndGurariiJames.partial_multiplier_bound
+#print axioms DualInverseAndGurariiJames.ratioBase
+#print axioms DualInverseAndGurariiJames.ratioBase_eq
+#print axioms DualInverseAndGurariiJames.ratioBase_sq_mul
+#print axioms DualInverseAndGurariiJames.partial_multiplier_bound_ratio
+
+-- SingleBasisGrowth (3 declarations)
+#print axioms DualInverseAndGurariiJames.norm_exp_diagonal_le
+#print axioms DualInverseAndGurariiJames.two_pow_ge
+#print axioms DualInverseAndGurariiJames.single_basis_growth

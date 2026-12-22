@@ -1,0 +1,17 @@
+name = "dual_inverse_generator_and_gurarii_james"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["DualInverseAndGurariiJames"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "DualInverseAndGurariiJames"

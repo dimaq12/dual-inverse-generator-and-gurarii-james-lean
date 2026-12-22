@@ -1,0 +1,286 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Inverse generators on conditional bases of Hilbert spaces: a proof by Parseval's identity, with a formalisation},
+  pdfauthor={Dmitry Serikov}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\leannote}[1]{\par\smallskip\noindent{\footnotesize\raggedright Lean: #1.\par}\smallskip}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Acc}{A_{\mathrm{cc}}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\spn}{span}
+
+\title[Integer frequencies and conditional bases]{Inverse generators on conditional bases of Hilbert spaces: a proof by Parseval's identity, with a formalisation}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\subjclass[2020]{Primary 47D06; Secondary 46B15, 46C05, 68V20}
+\keywords{inverse generator problem, conditional basis, $C_0$-semigroup, Parseval identity, basis constant}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+Let $(\phi_k)$ be a conditional Schauder basis of a Hilbert space, let $y_1=1$, $y_{k+1}=y_k^2+1$, and let $A$ and $\Acc$ be the bounded diagonal operators with the eigenvalues $(-1+\ii y_k)^{-1}$ and $(-1-\ii y_k)^{-1}$. Zwart showed that $A$ and $\Acc$ generate bounded semigroups, that $A^{-1}$ and $\Acc^{-1}$ do not both generate $C_0$-semigroups, and remarked that he expects neither to. This was proved in an earlier paper of the author (Zenodo, 10.5281/zenodo.25236980) for conditional bases of arbitrary complex Banach spaces. The present note contains a short second proof for Hilbert spaces. Because the numbers $y_k$ are distinct integers, any $C_0$-semigroup with these eigenpairs rescales to a periodic group (so the result also follows from Zwart's 2010 theorem on groups), and Parseval's identity over one period gives two-sided $\ell^2$-estimates for the eigenvectors directly with constant $M^2$. We also give an elementary conditional basis of $\ell^2$, and adapt the dyadic argument of Garrig\'os and Wojtaszczyk from quasi-greedy bases to Schauder bases of Hilbert spaces to obtain explicit exponents $\gamma<1$ in the known bound $CN^\gamma$ for multipliers on the first $N$ vectors. All results, including the operators $A$ and $\Acc$, their semigroups and their inverses, are formalised in Lean~4 with Mathlib.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection*{The question}
+The inverse generator problem of deLaubenfels~\cite{dL88} asks whether the inverse of an injective generator of a bounded $C_0$-semigroup, if densely defined, generates a bounded $C_0$-semigroup. The answer is negative on Banach spaces \cite{GZT07} (see \cite{LMV26} for the history), and Lorist, Meyries and Veraar~\cite{LMV26} proved recently that it is negative on Hilbert spaces. Zwart~\cite{Zw26} gave a direct construction from their ingredients. Let
+\begin{equation}\label{eq:y}
+y_1=1,\qquad y_{k+1}=y_k^2+1,\qquad \mu_k=-1+\ii y_k,
+\end{equation}
+let $(\phi_k)$ be a conditional basis of a Hilbert space $X$, and let $A$ and $\Acc$ be the bounded operators with $A\phi_k=\mu_k^{-1}\phi_k$ and $\Acc\phi_k=\overline{\mu_k}^{\,-1}\phi_k$. Both generate bounded semigroups. If both inverses generated $C_0$-semigroups, then $A^{-1}$ would generate a $C_0$-group, because $-A^{-1}=\Acc^{-1}+2I$; this contradicts a theorem of Zwart~\cite{Zw10} on groups whose generator has separated eigenvalues. Hence at least one of $A^{-1}$ and $\Acc^{-1}$ is not a generator. Section~2 of \cite{Zw26} ends with the remark: ``I think that both $A^{-1}$ and $\Acc^{-1}$ do not generate a $C_0$-semigroup on $X$.''
+
+\subsection*{The earlier answer}
+This was confirmed in \cite[Section~7]{Ser26}: for every conditional Schauder basis of a complex \emph{Banach} space no $C_0$-semigroup has a generator with the eigenvectors $\phi_k$ and the eigenvalues $\mu_k$, or with the eigenvalues $\overline{\mu_k}$. The proof uses the rapid growth of $y_k$: at suitable times $t$, arbitrarily close to $0$, the numbers $\ee^{\ii y_kt}$ approximate prescribed signs. That statement is also formalised, as \texttt{zwart\_no\_C0\_semigroup\_schauder} in the module \texttt{HorocycleConditionalBasis} of \cite{Ser26}.
+
+\subsection*{Results}
+We give a different proof for Hilbert spaces. That the $y_k$ are integers is already the mechanism of \cite{LMV26}: in the proof of their Theorem~1.1 the parity of $y_k$ gives $\ee^{\pi A_n^{-1}}=-\ee^{-\pi}\Delta_\pm$, and Zwart notes in \cite[Section~2, Remark~(3)]{Zw26} that for their basis $S(\pi)$ is unbounded; since $\ee^{\overline{\mu_k}\pi}=\ee^{\mu_k\pi}$, neither inverse generates for that basis. For an arbitrary conditional basis the alternating multiplier may be bounded and one time does not suffice. A semigroup with these eigenvalues satisfies $S(2\pi)=\ee^{-2\pi}I$, so it is a group, and the theorem of \cite{Zw10} applies to each inverse separately. Section~2 gives a direct proof of this case by Parseval's identity over one period, with the constant $M^2$; the growth of the frequencies is not used.
+
+\begin{theorem}\label{thm:integers}
+Let $(\phi_k)$ be a Schauder basis of a Hilbert space $X$, let $a\in\C$, and let $n_k$ be distinct integers. If there is a $C_0$-semigroup on $X$ whose generator $G$ satisfies $G\phi_k=(a+\ii n_k)\phi_k$ for all $k$, then the basis is unconditional.
+\end{theorem}
+\leannote{\lean{isUnconditional_of_semigroup}}
+
+\begin{theorem}\label{thm:main}
+Let $(\phi_k)$ be a conditional Schauder basis of a Hilbert space $X$, and let $A$ and $\Acc$ be as above.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $A$ and $\Acc$ are bounded and injective, have dense range, and generate bounded semigroups.
+\item Neither $A^{-1}$ nor $\Acc^{-1}$, nor any extension of one of them, generates a $C_0$-semigroup.
+\end{enumerate}
+Such bases exist; an explicit one is given in Section~\textup{\ref{sec:example}}.
+\end{theorem}
+\leannote{\lean{both_inverses_fail}, \lean{exists_both_inverses_fail}}
+
+Both theorems are close to known facts. If a semigroup as in Theorem~\ref{thm:integers} exists, then $\ee^{-at}S(t)$ satisfies $U(2\pi)=I$ on the span of the basis and hence extends to a periodic, bounded group. By a theorem of Sz.-Nagy~\cite{SN47} it is similar to a unitary group, and eigenvectors of a unitary group for different eigenvalues are orthogonal; likewise, \cite{Zw10} applies directly to this group. Section~2 gives an explicit Parseval proof for the averaged norm with constant $M^2$. The hypothesis on the frequencies in Theorem~\ref{thm:integers} is weaker than that in \cite{Ser26}, since no growth is needed, but the space has to be a Hilbert space: on $L^p(\mathbb{T})$ ($1<p<\infty$, $p\ne2$), the translation group has eigenvalues $\ii k$ ($k\in\Z$) on the trigonometric system, which is a conditional Schauder basis.
+
+In Section~\ref{sec:partial} we consider the growth of partial multipliers. Gurari\u\i{} and Gurari\u\i~\cite{GG71} and James~\cite{Ja72} proved estimates which imply that in superreflexive spaces the multipliers on $N$ vectors of a Schauder basis are bounded by $CN^{\gamma}$ with $\gamma<1$; see \cite{AAGHR15,An22,LMV26}. For Hilbert spaces we adapt the dyadic argument of Garrig\'os and Wojtaszczyk~\cite[Section~2]{GW14} from quasi-greedy bases to Schauder bases, obtaining the same two explicit exponents depending on the basis constant. Section~\ref{sec:growth} contains a consequence for semigroups that are diagonal with respect to one basis; see Remark~\ref{rem:problem} for its relation to \cite[Problem~1.3]{LMV26}.
+
+\subsection*{Conventions}
+All spaces are complex. A \emph{Schauder basis} of $X$ is a sequence $(\phi_k)$ with continuous functionals $\phi_k^*$ such that $\phi_j^*(\phi_k)=\delta_{jk}$ and $x=\sum_k\phi_k^*(x)\phi_k$ in norm for all $x$. We do not assume that it is normalised. The indices are $k\ge1$, except in Section~\ref{sec:example}, where they start at $0$. The partial sum projections are $P_nx=\sum_{k=1}^n\phi_k^*(x)\phi_k$ for $n\ge1$, and $P_0=0$. They are uniformly bounded, and $K$ always denotes a number with $\norm{P_n}\le K$ for all $n$. The basis is \emph{unconditional} if the expansion of every $x$ converges unconditionally, and \emph{conditional} otherwise. A \emph{$C_0$-semigroup} is a family $(S(t))_{t\ge0}$ of bounded operators with $S(0)=I$, $S(s+t)=S(s)S(t)$ and continuous orbits on $[0,\infty)$; its \emph{generator} is the right derivative of the orbits at $0$, on the domain where it exists. For an injective bounded operator $B$ the operator $B^{-1}$ has the domain $\ran B$. Lean declarations are quoted in typewriter font; indices always start at $0$ there.
+\leannote{\lean{IsUnconditional}, \lean{IsC0Semigroup}, \lean{generatorGraph}, \lean{inverseGraph}. Schauder bases are the structure \texttt{SchauderBasis} of Mathlib}
+
+\section{Integer frequencies}
+
+\begin{lemma}\label{lem:parseval}
+Let $v_1,\dots,v_N\in X$ and let $n_1,\dots,n_N$ be distinct integers. Then
+\[
+\frac1{2\pi}\int_0^{2\pi}\Bigl\lVert\sum_k\ee^{\ii n_kt}v_k\Bigr\rVert^2\dd t=\sum_k\norm{v_k}^2 .
+\]
+\end{lemma}
+\begin{proof}
+Expand the square and integrate; $\int_0^{2\pi}\ee^{\ii(n_k-n_j)t}\dd t=0$ for $j\ne k$.
+\end{proof}
+\leannote{\lean{integral_exp_int}, \lean{inner_self_cast}, \lean{normSq_trigPoly}, \lean{intervalIntegrable_exp_mul}, \lean{integral_row}, \lean{parseval}}
+
+\begin{proposition}\label{prop:riesz}
+Let $S$ be a $C_0$-semigroup on $X$ whose generator has the eigenvectors $\phi_k$ with the eigenvalues $a+\ii n_k$, where the $n_k$ are distinct integers, and suppose that $\norm{\ee^{-at}S(t)}\le M$ for $0\le t\le2\pi$. Then for all finite sums
+\[
+M^{-2}\sum_k\norm{\alpha_k\phi_k}^2\le\Bigl\lVert\sum_k\alpha_k\phi_k\Bigr\rVert^2\le M^2\sum_k\norm{\alpha_k\phi_k}^2 .
+\]
+\end{proposition}
+\begin{proof}
+For an eigenvector $\phi$ with eigenvalue $c$ the function $\ee^{-ct}S(t)\phi$ is continuous with right derivative $0$, so $S(t)\phi=\ee^{ct}\phi$. Put $U(t)=\ee^{-at}S(t)$ and $x=\sum_k\alpha_k\phi_k$. Then $U(t)x=\sum_k\ee^{\ii n_kt}\alpha_k\phi_k$, and $U(2\pi-t)U(t)x=x$ for $0\le t\le2\pi$ because the $n_k$ are integers. Hence
+\[
+M^{-1}\norm x\le\norm{U(t)x}\le M\norm x\qquad(0\le t\le2\pi).
+\]
+Square, integrate over the period, and apply Lemma~\ref{lem:parseval} with $v_k=\alpha_k\phi_k$.
+\end{proof}
+\leannote{\lean{semigroup_eigenvector}, \lean{sum_sq_le_of_orbit}, \lean{le_sum_sq_of_orbit}, \lean{riesz_estimates}}
+
+The number $M$ is finite for every $C_0$-semigroup, by the uniform boundedness principle. No normalisation of the $\phi_k$ is needed: the estimate involves the vectors $\alpha_k\phi_k$ only. If $0<\inf\norm{\phi_k}\le\sup\norm{\phi_k}<\infty$, it says that $(\phi_k)$ is a Riesz sequence.
+
+\begin{proof}[Proof of Theorem \ref{thm:integers}]
+Let $x\in X$ and $x_k=\phi_k^*(x)\phi_k$. The first estimate and $\norm{P_nx}\le K\norm x$ show that $\sum_k\norm{x_k}^2<\infty$. By the second estimate, $\norm{\sum_{k\in F}x_k}^2\le M^2\sum_{k\in F}\norm{x_k}^2$ for finite sets $F$, so $\sum_kx_k$ converges unconditionally.
+\end{proof}
+\leannote{\lean{semigroup_locally_bounded}, \lean{isUnconditional_of_estimates}}
+
+\section{The operators \texorpdfstring{$A$ and $\Acc$}{A and Acc}}
+
+For a sequence $(c_k)$ of bounded variation with limit $l$, the operator
+\[
+M_c=l\,I-\sum_{k\ge1}(c_{k+1}-c_k)P_k
+\]
+is defined by an absolutely convergent series, satisfies $M_c\phi_k=c_k\phi_k$, and has norm at most $\abs l+K\sum_k\abs{c_{k+1}-c_k}$.
+\leannote{\lean{multiplier}, \lean{summable_multiplier}, \lean{multiplier_basis}, \lean{norm_multiplier_le}, \lean{ext_basis}}
+
+\begin{lemma}[{\cite[proof of Lemma~2.2]{LMV26}}]\label{lem:variation}
+Let $\lambda_k=\mu_k^{-1}$ or $\lambda_k=\overline{\mu_k}^{\,-1}$. Then $\sum_{k\ge1}\abs{\ee^{\lambda_{k+1}t}-\ee^{\lambda_kt}}\le10$ for all $t\ge0$.
+\end{lemma}
+\begin{proof}
+We have $\abs{\mu_k}^2=y_{k+1}$ and $\re\lambda_k=-1/y_{k+1}$. Each term $s_k$ of the sum satisfies three bounds: $s_k\le2$; $s_k\le 2y_{k+2}/t$, as $\ee^{-r}\le1/r$; and $s_k\le t\abs{\lambda_{k+1}-\lambda_k}\le t/y_k$. Let $m$ be the smallest index with $y_m\ge t$. Since $y_{k+1}\ge2y_k$, the terms with $k\ge m$ contribute at most $2t/y_m\le2$, those with $k+2\le m-1$ at most $4y_{m-1}/t\le4$, and there are at most two others.
+\end{proof}
+\leannote{\lean{y}, \lean{one_le_y}, \lean{two_mul_y_le}, \lean{two_mul_y_le_real}, \lean{y_strictMono}, \lean{mu}, \lean{mu_one}, \lean{mu_neg_one}, \lean{normSq_mu}, \lean{mu_ne_zero}, \lean{norm_mu_sq}, \lean{y_le_norm_mu}, \lean{re_mu_inv}, \lean{norm_exp_sub_exp_le}, \lean{step}, \lean{re_mul_mu_inv_nonpos}, \lean{norm_exp_mu_inv_le_one}, \lean{norm_exp_mu_inv_le}, \lean{step_le_two}, \lean{step_le_head}, \lean{step_le_tail}, \lean{sum_step_head}, \lean{sum_step_tail}, \lean{variation_le}}
+
+The proof follows the three-region scheme of \cite[proof of Lemma~2.2]{LMV26} with a different split. In \cite{LMV26} (and its formalisation \cite{LMM26Lean}) the sequence starts with $y_1=2$ and the bound is $8$, which is quoted in \cite{Zw26}; since that bound is not stated for $y_1=1$, we prove the version with constant $10$ here, which is also a special case of \cite[Theorem~7.4]{Ser26}. The value of the constant plays no role.
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+(i) The sequence $\lambda_k$ has bounded variation and tends to $0$, so $A=M_\lambda$ is bounded, and $\ee^{tA}$ is the multiplier with the coefficients $\ee^{t\lambda_k}$, which tend to $1$. By Lemma~\ref{lem:variation}, $\norm{\ee^{tA}}\le1+10K$. As $\phi_k^*(Ax)=\lambda_k\phi_k^*(x)$ and $\lambda_k\ne0$, $A$ is injective, and its range contains all $\phi_k$. The same applies to $\Acc$.
+
+(ii) If the generator of a $C_0$-semigroup extends $A^{-1}$ or $\Acc^{-1}$, it has the eigenvectors $\phi_k$ with the eigenvalues $-1\pm\ii y_k$, and the $y_k$ are distinct integers. This contradicts Theorem~\ref{thm:integers}.
+\end{proof}
+\leannote{\lean{diagOp}, \lean{tendsto_mu_inv}, \lean{norm_mu_inv_sub_le}, \lean{diagOp_basis}, \lean{norm_exp_diagOp_le}, \lean{exp_apply_eigenvector}, \lean{isC0Semigroup_exp}, \lean{generatorGraph_exp}, \lean{single_apply_nat}, \lean{coord_basis}, \lean{coord_diagonal}, \lean{injective_diagonal}, \lean{denseRange_diagonal}, \lean{inverse_not_generator}}
+
+\begin{remark}[The domain of $A^{-1}$]\label{rem:domain}
+In \cite{Zw26} the operator $A^{-1}$ is described by its values on the span of the basis. The inverse of $A$ is the closure of its restriction to $\spn\{\phi_k\}$: if $x=Az$, then $AP_nz\to x$ and $A^{-1}AP_nz=P_nz\to z$. Since generators are closed, Theorem~\ref{thm:main}(ii) does not depend on whether $A^{-1}$ is understood as the inverse of $A$ or as its restriction to $\spn\{\phi_k\}$: a closed extension of the restriction extends $A^{-1}$.
+\end{remark}
+\leannote{\lean{inverseGraph_eq_closure}}
+
+\begin{remark}[Local unboundedness and time reflection]\label{rem:local}
+On the span of the basis let $S(t)\phi_k=\ee^{\mu_kt}\phi_k$. If the operators $S(t)$ were uniformly bounded for $0<t<t_0$, they would be uniformly bounded for $0\le t\le2\pi$ by the semigroup law, and the proof of Proposition~\ref{prop:riesz} would apply. Hence they are not uniformly bounded on any interval $(0,t_0)$. In \cite[Section~2, Remark~(2)]{Zw26} this is deduced from the failure of generation (and Remark~(3) there notes unboundedness of $S(\pi)$ for the basis of \cite{LMV26}); \cite{Ser26} contains a stronger statement for Banach spaces, with the operators for $\mu_k$ and $\overline{\mu_k}$ large at the same time. We also note the identity
+\[
+\ee^{\overline{\mu_k}t}=\ee^{2\pi-2t}\,\ee^{\mu_k(2\pi-t)} ,
+\]
+which relates the two families directly. In particular $S(2\pi)=\ee^{-2\pi}I$.
+\end{remark}
+\leannote{\lean{candidate_not_locally_bounded}, \lean{exp_time_reflection}}
+
+\section{A conditional basis}\label{sec:example}
+
+Conditional bases of $\ell^2$ are classical; see Singer~\cite{Si70}. To make Theorem~\ref{thm:main} self-contained we give one of a standard type for which the verification is short. Let $w_0=0$ and $w_d=\bigl(d(\lfloor\log_2d\rfloor+1)\bigr)^{-1}$ for $d\ge1$. By Cauchy condensation,
+\[
+\sum_dw_d=\infty,\qquad D:=\sum_dd\,w_d^2<\infty .
+\]
+Let $(e_n)_{n\ge0}$ and $(f_n)_{n\ge0}$ together form the standard orthonormal basis of $\ell^2(\N\sqcup\N)$ and put
+\[
+\phi_{2n}=e_n+\sum_{d\ge0}w_df_{n+d},\qquad \phi_{2n+1}=f_n\qquad(n\ge0).
+\]
+
+\begin{proposition}\label{prop:example}
+The sequence $(\phi_k)_{k\ge0}$ is a conditional Schauder basis of $\ell^2(\N\sqcup\N)$.
+\end{proposition}
+\begin{proof}
+Write $x=\sum_n(x_ne_n+z_nf_n)$. The functionals $\phi_{2n}^*(x)=x_n$ and $\phi^*_{2n+1}(x)=z_n-\sum_{j\le n}w_{n-j}x_j$ are biorthogonal to $(\phi_k)$. For the sum of the first $2m$ terms of the expansion one finds
+\[
+\sum_{k<2m}\phi_k^*(x)\phi_k=\sum_{n<m}(x_ne_n+z_nf_n)+\sum_{n<m}x_n\sum_{d\ge m-n}w_df_{n+d} .
+\]
+The first sum has norm at most $\norm x$. By the Cauchy--Schwarz inequality the square of the norm of the second one is at most
+\[
+\norm x^2\sum_{n<m}\ \sum_{d\ge m-n}w_d^2\le\norm x^2\sum_dd\,w_d^2=D\norm x^2 .
+\]
+For an odd number of terms one more term of norm at most $\norm x\sup_n\norm{\phi_{2n}}$ is added. Thus the partial sums are uniformly bounded. A vector orthogonal to all $\phi_k$ is orthogonal to all $f_n$ and then to all $e_n$, so the span of the $\phi_k$ is dense, and the partial sums converge for every $x$.
+
+If the basis were unconditional, the projections onto finite sets of coordinates would be bounded by some $C$. Apply the projection onto the indices $2n$, $n<N$, to $e_0+\dots+e_{N-1}$. This gives $\norm{\sum_{n<N}\phi_{2n}}\le C\sqrt N$. For $i<N$ the coefficient of $f_i$ in this sum is $\sigma_i=\sum_{d\le i}w_d$, so $\sum_{i<N}\sigma_i^2\le C^2N$ for all $N$, which is impossible as $\sigma_i\to\infty$.
+\end{proof}
+\leannote{\lean{IsUnconditional.exists_norm_sum_le}, \lean{wt}, \lean{wt_nonneg}, \lean{wt_two_pow}, \lean{wt_antitone}, \lean{not_summable_wt}, \lean{mul_wt_sq}, \lean{summable_mul_wt_sq}, \lean{summable_wt_sq}, \lean{tailSq}, \lean{summable_tailSq}, \lean{sum_tailSq_le}, \lean{PairSpace}, \lean{normSq_pairSpace}, \lean{sum_normSq_le}, \lean{tailFun}, \lean{inr_add_injective}, \lean{tailFun_eq_zero}, \lean{tailFun_add}, \lean{memlp_tailFun}, \lean{tailVec}, \lean{tailVec_inl}, \lean{tailVec_inr}, \lean{normSq_tailVec}, \lean{eVec}, \lean{fVec}, \lean{eVec_inl}, \lean{eVec_inr}, \lean{fVec_inl}, \lean{fVec_inr}, \lean{tailVec_succ}, \lean{vec}, \lean{vec_even}, \lean{vec_odd}, \lean{ev}, \lean{ev_apply}, \lean{coordFun}, \lean{coordFun_even}, \lean{coordFun_odd}, \lean{coordFun_vec}, \lean{partialSum}, \lean{partialSum_even}, \lean{hsConst}, \lean{norm_perturbation_le}, \lean{norm_truncation_le}, \lean{norm_partialSum_le}, \lean{partialSum_vec}, \lean{partialSum_add}, \lean{partialSum_smul}, \lean{dense_span_vec}, \lean{tendsto_partialSum}, \lean{pairBasis}, \lean{pairBasis_conditional}}
+
+\section{Partial multipliers}\label{sec:partial}
+
+The argument of this section is adapted from Garrig\'os and Wojtaszczyk~\cite[Section~2]{GW14}, where it is carried out for quasi-greedy bases of Hilbert spaces; Lemma~\ref{lem:angle}, the dyadic iteration, and the two exponents in Proposition~\ref{prop:partial} are the Schauder-basis counterparts of their lemmas and of the two approaches in their proof of Theorem~1.1, with the same constant $s=\sqrt{1-K^{-2}}$ and threshold $K<\frac54$.
+
+Let $(\phi_k)$ be a Schauder basis of a Hilbert space with $\norm{P_n}\le K$ for all $n$; then $K\ge1$. Put
+\[
+s=\sqrt{1-K^{-2}}\in[0,1),\qquad \gamma=\frac{1+\log_2(1+s)}2,\qquad \rho=K+\sqrt{K^2-1}=K(1+s).
+\]
+
+\begin{lemma}[cf.\ {\cite[Section~2]{GW14}}]\label{lem:angle}
+Let $1\le a\le b\le c$ be integers, $u\in\spn\{\phi_k:a\le k<b\}$ and $v\in\spn\{\phi_k:b\le k<c\}$. Then $\abs{\ip uv}\le s\norm u\norm v$, and
+\[
+(1-s)(\norm u^2+\norm v^2)\le\norm{u+v}^2\le(1+s)(\norm u^2+\norm v^2).
+\]
+\end{lemma}
+\begin{proof}
+For $\lambda\in\C$ the projection $P_{b-1}$ maps $u+\lambda v$ to $u$, so $\norm u\le K\norm{u+\lambda v}$. For $v\ne0$ the minimum of $\norm{u+\lambda v}^2$ over $\lambda$ is $\norm u^2-\abs{\ip uv}^2/\norm v^2$. This gives the first claim, and the second follows from $2\norm u\norm v\le\norm u^2+\norm v^2$.
+\end{proof}
+\leannote{\lean{cosAngle}, \lean{cosAngle_nonneg}, \lean{cosAngle_sq}, \lean{cosAngle_lt_one}, \lean{norm_inner_le}, \lean{normSq_add_bounds}, \lean{one_le_of_proj_bound}, \lean{norm_block_le}}
+
+\begin{proposition}\label{prop:partial}
+Let $N\ge1$, let $\abs{c_k}\le1$, and let $x=\sum_{k=1}^N\alpha_k\phi_k$. Then
+\[
+\Bigl\lVert\sum_{k=1}^Nc_k\alpha_k\phi_k\Bigr\rVert\le2\sqrt2\,K\,N^\gamma\norm x
+\qquad\text{and}\qquad
+\Bigl\lVert\sum_{k=1}^Nc_k\alpha_k\phi_k\Bigr\rVert\le\rho\,N^{\log_2\rho}\norm x .
+\]
+Moreover $\frac12\le\gamma<1$.
+\end{proposition}
+\begin{proof}
+Let $m$ be the smallest integer with $N\le2^m$; then $2^m\le2N$. Iterating Lemma~\ref{lem:angle} over dyadic blocks we get for all coefficients
+\[
+(1-s)^m\sum_{k=1}^N\norm{\alpha_k\phi_k}^2\le\Bigl\lVert\sum_{k=1}^N\alpha_k\phi_k\Bigr\rVert^2\le(1+s)^m\sum_{k=1}^N\norm{\alpha_k\phi_k}^2 .
+\]
+Let $z$ be the vector on the left-hand side of the assertion. Since $\alpha_k\phi_k=(P_k-P_{k-1})x$ has norm at most $2K\norm x$, the upper estimate for $z$ gives $\norm z^2\le(1+s)^mN(2K\norm x)^2$, and $(1+s)^m\le(1+s)N^{\log_2(1+s)}$. This is the first bound. Using the lower estimate for $x$ instead we get $\norm z^2\le\bigl(\frac{1+s}{1-s}\bigr)^m\norm x^2=\rho^{2m}\norm x^2$, and $\rho^m\le\rho N^{\log_2\rho}$.
+\end{proof}
+\leannote{\lean{dyadic_block_bounds}, \lean{initial_block_bounds}, \lean{norm_term_le}, \lean{exists_dyadic}, \lean{pow_dyadic_le}, \lean{growthExp}, \lean{growthExp_mem}, \lean{partial_multiplier_bound}, \lean{ratioBase}, \lean{ratioBase_eq}, \lean{ratioBase_sq_mul}, \lean{partial_multiplier_bound_ratio}}
+
+As in \cite[Section~2]{GW14}, the second exponent tends to $0$ as $K\to1$ and is less than $1$ for $K<\frac54$ (equivalently $s<\frac35$). The same dyadic argument applies to any $N$-element subset of the basis (the formalisation treats the initial segment $\{1,\dots,N\}$), and the existence of an exponent less than one is known for all superreflexive spaces; see the introduction and \cite{GW14}. On the other hand, for every $\alpha<1$ there are Schauder bases of a Hilbert space whose conditionality constants grow like $N^\alpha$; see \cite{GW14,An22} and also \cite[Proposition~2.1]{LMV26}. So no exponent less than one is valid for all bases. The exponents above are those of \cite{GW14}; the best exponent for given $K$ is not known to us.
+
+\section{Diagonal semigroups on one basis}\label{sec:growth}
+
+\begin{proposition}\label{prop:growth}
+Let $(\phi_k)$ be a Schauder basis of a Hilbert space with $\norm{P_n}\le K$ for all $n$, and let $\nu_k\in\C$ satisfy $\re\nu_k\le0$ and $\abs{\nu_k}\ge\exp(c2^k)$ with some $c>0$. Let $B$ be the bounded operator with $B\phi_k=\nu_k^{-1}\phi_k$. Then there is a constant $C$ with
+\[
+\norm{\ee^{tB}}\le C\bigl(\log\log(t+\ee^\ee)\bigr)^{\gamma}\qquad(t\ge0),
+\]
+where $\gamma<1$ is the exponent of Proposition~\textup{\ref{prop:partial}}.
+\end{proposition}
+\begin{proof}
+Let $c_k=\ee^{t/\nu_k}$; then $\abs{c_k}\le1$. Choose $N\ge1$ with $t\le\exp(c2^N)$ and $N\le C'\log\log(t+\ee^\ee)$. For $k=N+j$ we have $t/\abs{\nu_k}\le\exp(c2^N-c2^{N+j})\le\ee^{-cj}$, so the variation of $c_k$ over $k\ge N$ is at most $V=2/(1-\ee^{-c})$. On the first $N$ coordinates we use Proposition~\ref{prop:partial}, on the others the multiplier estimate for sequences of bounded variation. This gives
+\[
+\norm{\ee^{tB}}\le2\sqrt2K^2N^\gamma+(1+KV)(1+K).\qedhere
+\]
+\end{proof}
+\leannote{\lean{norm_exp_diagonal_le}, \lean{two_pow_ge}, \lean{single_basis_growth}}
+
+The bounded operator $B$ exists automatically from the multiplier bound of Section~3, since $\sum_k\abs{\nu_{k+1}^{-1}-\nu_k^{-1}}<\infty$. Using the second bound of Proposition~\ref{prop:partial} in the proof replaces $\gamma$ by $\log_2\rho$, which tends to $0$ as $K\to1$. For the operators of Section~3 ($\nu_k=\mu_k$), the growth hypothesis holds with $c=\frac14\log 2$, whereas $\ee^{tA}$ is uniformly bounded; thus Proposition~\ref{prop:growth} is not sharp in general.
+
+\begin{remark}[Problem 1.3 of \cite{LMV26}]\label{rem:problem}
+Lorist, Meyries and Veraar ask for the optimal growth of $\ee^{tA^{-1}}$ for the generators $A$ of exponentially stable semigroups on Hilbert spaces. They construct, for every $\alpha\in(0,1)$, an example with growth at least $c(\log\log t)^\alpha$, while $C\log t$ was the upper bound known at the time \cite{Zw07}. Entry MF-17 of the collection \cite{MF17} records, with the status ``Lean verified'' since 30 September 2026, the two-sided bound $c_M L(t)^{\alpha(M)}\le G_M(t)\le C_M L(t)^{\alpha(M)}$ for $t\ge t_M$, where $L(t)=\log\log(t+\ee^\ee)$, $\alpha(M)=\frac2\pi\arccos(1/M)$ and $G_M(t)$ is the supremum of $\norm{\ee^{tA^{-1}}}$ over all generators with $\norm{\ee^{sA}}\le M\ee^{-s}$ on Hilbert spaces. This determines the order of growth in Problem~1.3 for each fixed $M$. We have not re-run that verification. Proposition~\ref{prop:growth} is not needed for Problem~1.3; its hypotheses are in terms of the basis constant $K$ and do not require $B^{-1}$ to be a generator.
+\end{remark}
+
+\section{The formalisation}
+
+The library is written in Lean~4.36.0 and the Mathlib release tagged \texttt{v4.36.0}. The modules are \texttt{Semigroups}, \texttt{PeriodicOrbits}, \texttt{Bases}, \texttt{InverseOperators}, \texttt{ConditionalExample}, \texttt{PartialMultipliers} and \texttt{SingleBasisGrowth}. All numbered statements of the paper are formalised, except the remarks on the literature and Remark~\ref{rem:problem}. No result from the literature is assumed, and only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} are used.
+
+The operators $A$ and $\Acc$ are treated together: \texttt{diagOp b $\sigma$} has the eigenvalues $(-1+\ii\sigma y_k)^{-1}$ with $\sigma=\pm1$. A semigroup is a function on $\R$; only its values at $t\ge0$ enter the axioms, and generators are represented by their graphs. The theorem on non-generation excludes all semigroups whose generator \emph{contains} the graph of $A^{-1}$. The definitions of a semigroup and of the graph of its generator, the lemma \texttt{semigroup\_eigenvector} and the mean value step in \texttt{norm\_exp\_sub\_exp\_le} are taken from the author's library accompanying \cite{Ser26b}. The library imports neither \cite{LMM26Lean} nor \cite{Ser26}. In \cite{LMM26Lean}, the variation estimate is formalised for $y_1=2$ with constant $8$ on finite-dimensional matrices; here Lemma~\ref{lem:variation} is proved for $y_1=1$ with constant $10$ on infinite-dimensional Schauder bases. Lemma~\ref{lem:variation} for this sequence is also a case of \cite[Theorem~7.4]{Ser26}, and \cite[Section~7]{Ser26} contains Theorem~\ref{thm:main}(ii) in the generality of Banach spaces; the proofs given here are independent of \cite{Ser26}. Mathlib~4.36.0 does not contain $C_0$-semigroups; Tau~Ceti~\cite{TauCeti} (revision \texttt{a6aa384}, 22 December 2026) develops strongly continuous semigroups (\nolinkurl{Analysis/Semigroups/}), Schauder and unconditional bases (\nolinkurl{Analysis/Normed/Module/Bases/}), and Kato's oblique projection identity (\nolinkurl{Analysis/InnerProductSpace/ObliqueProjection.lean}); the conditional basis example, Theorem~\ref{thm:integers} and the partial multiplier bounds of Section~\ref{sec:partial} do not appear there.
+
+The theorem of \cite{Zw10} on groups with separated eigenvalues in a strip is not formalised. A script in the repository tests the estimates numerically on finite samples; no proof depends on it.
+
+\begin{thebibliography}{99}
+\bibitem{AAGHR15} F. Albiac, J. L. Ansorena, G. Garrig\'os, E. Hern\'andez and M. Raja, \emph{Conditionality constants of quasi-greedy bases in super-reflexive Banach spaces}, Studia Math. \textbf{227} (2015), 133--140.
+\bibitem{An22} J. L. Ansorena, \emph{Fourier coefficients of functions in power-weighted $L_2$-spaces and conditionality constants of bases in Banach spaces}, Proc. Roy. Soc. Edinburgh Sect. A \textbf{153} (2023), 784--810, arXiv:2109.09643.
+\bibitem{dL88} R. deLaubenfels, \emph{Inverses of generators}, Proc. Amer. Math. Soc. \textbf{104} (1988), 443--448.
+\bibitem{GW14} G. Garrig\'os and P. Wojtaszczyk, \emph{Conditional quasi-greedy bases in Hilbert and Banach spaces}, Indiana Univ. Math. J. \textbf{63} (2014), 1017--1036.
+\bibitem{GZT07} A. M. Gomilko, H. Zwart and Yu. Tomilov, \emph{Inverse operator of the generator of a $C_0$-semigroup}, Sb. Math. \textbf{198} (2007), 1095--1110.
+\bibitem{GG71} V. I. Gurari\u\i{} and N. I. Gurari\u\i, \emph{Bases in uniformly convex and uniformly flattened Banach spaces}, Math. USSR-Izv. \textbf{5} (1971), 220--225.
+\bibitem{Ja72} R. C. James, \emph{Super-reflexive spaces with bases}, Pacific J. Math. \textbf{41} (1972), 409--419.
+\bibitem{LMV26} E. Lorist, M. Meyries and M. Veraar, \emph{A solution to the inverse generator problem and related questions}, preprint (2026), arXiv:2608.06272v3.
+\bibitem{LMM26Lean} E. Lorist, M. Meyries and M. Veraar, \emph{Lean~4 formalization of Theorem~1.1 of ``A solution to the inverse generator problem and related questions''}, GitHub repository, \url{https://github.com/zoowirt/inverse-generator-lean}, tag \texttt{release\_v1} (commit \texttt{f4e6d5a}), 2026.
+\bibitem{MF17} A. Townsend (ed.), \emph{Open Problems in Numerical Linear Algebra}, GitHub repository, 2026, \url{https://github.com/ajt60gaibb/OpenProblemsInNLA}; entry MF-17, \emph{Optimal uniform growth after inversion of an exponentially stable generator}, resolution of 30 September 2026, revision \texttt{cad3785}, consulted on 23 December 2026.
+\bibitem{Ser26} D. Serikov, \emph{Instability of diagonal Pad\'e approximants of bounded semigroups and non-generation on conditional Schauder bases (paper and Lean~4 formalisation)}, version 1.0.3, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.25236980}.
+\bibitem{Ser26b} D. Serikov, \emph{Separated constants for the Hilbert space inverse generator problem and Cayley transforms without strong Kreiss bounds}, version 1.0.0, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.25546726}.
+\bibitem{Si70} I. Singer, \emph{Bases in Banach spaces I}, Springer, 1970.
+\bibitem{SN47} B. Sz.-Nagy, \emph{On uniformly bounded linear transformations in Hilbert space}, Acta Sci. Math. (Szeged) \textbf{11} (1947), 152--157.
+\bibitem{TauCeti} The Tau Ceti Contributors, \emph{TauCeti}, Lean~4 library, \url{https://github.com/TauCetiProject/TauCeti}, revision \texttt{a6aa384}, 22 December 2026.
+\bibitem{Zw07} H. Zwart, \emph{Growth estimates for $\exp(A^{-1}t)$ on a Hilbert space}, Semigroup Forum \textbf{74} (2007), 487--494.
+\bibitem{Zw10} H. Zwart, \emph{Riesz basis for strongly continuous groups}, J. Differential Equations \textbf{249} (2010), 2397--2408.
+\bibitem{Zw26} H. Zwart, \emph{A note on a recent result by Lorist, Meyries, and Veraar, or the counterexample which I missed}, preprint (2026), arXiv:2611.25759v1.
+\end{thebibliography}
+\end{document}
